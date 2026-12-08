@@ -18,7 +18,7 @@
   .latest-trips-carousel.home-carousels.swiper
     .swiper-wrapper
       - if @trips.present?
-        - @trips.each_with_index do |trip|
+        - @trips.each do |trip|
           .swiper-slide
             = render("partials/trips/trip_card", trip: trip)
       - else
