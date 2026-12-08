@@ -31,4 +31,4 @@ module Delayed
     end
   end
 end
-Delayed::Worker.send(:prepend, Delayed::WorkerClassReloadingPatch)
+Delayed::Worker.prepend Delayed::WorkerClassReloadingPatch

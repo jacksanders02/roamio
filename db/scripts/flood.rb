@@ -84,9 +84,9 @@ def create_user(user_number)
   preexisting_user || user
 end
 
-VALID_MODELS = [:trip, :plan, :invite, :user, :referral]
+VALID_MODELS = [:trip, :plan, :invite, :user, :referral].freeze
 unless VALID_MODELS.include?(ARGV.first.to_sym)
-  puts "Usage: db-flooder [#{VALID_MODELS.map(&:to_s).join(" | ")}]"
+  puts "Usage: db-flooder [#{VALID_MODELS.join(" | ")}]"
   exit 1
 end
 

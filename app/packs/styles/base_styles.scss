@@ -71,7 +71,7 @@ $user-avatar-size-lg: 24px;
   letter-spacing: 0;
 }
 
-@import "~bootstrap/scss/bootstrap";
+@import "bootstrap/scss/bootstrap";
 
 .btn-primary {
   @include button-variant(

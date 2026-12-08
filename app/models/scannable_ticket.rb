@@ -23,7 +23,7 @@
 class ScannableTicket < ApplicationRecord
   belongs_to :plan, counter_cache: true
 
-  enum ticket_format: [:qr, :code_39, :code_128]
+  enum :ticket_format, [:qr, :code_39, :code_128]
 
   validates :ticket_format, inclusion: { in: ticket_formats }
   validates :title, presence: true

@@ -64,7 +64,7 @@ class LandingPageJourneyMiddleware
     LIKE_REVIEW_ROUTE => "reviews",
     SHARE_FEATURE_ROUTE => "features",
     CLICK_QUESTION_ROUTE => "questions",
-  }
+  }.freeze
 
   ##
   # Handles a route that has been intercepted by the middleware.

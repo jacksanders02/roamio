@@ -6,7 +6,7 @@ module PagyHelper
   ##
   # Converts pagy's bootstrap navbar into one which uses turbo streams
   def turbo_pager(pagy, **vars)
-    html = pagy_bootstrap_nav(pagy, **vars).dup
+    html = pagy.series_nav(:bootstrap, **vars).dup
 
     # Add data-turbo-stream attribute to all links
     html.gsub!("<a ", '<a data-turbo="true" data-turbo-stream="true" ')

@@ -1,8 +1,6 @@
 /* eslint-disable import/no-unresolved */
 import Swiper from 'swiper/bundle';
-import ColorThief from 'colorthief';
-
-const colourThief = new ColorThief();
+import { getColorSync } from 'colorthief';
 
 /**
  * Adjusts the brightness of an RGB colour by a percentage
@@ -56,7 +54,7 @@ async function applyBackgroundGradient(currentSlide) {
     let b;
 
     try {
-      [r, g, b] = colourThief.getColor(currentImage);
+      [r, g, b] = getColorSync(currentImage).array();
     } catch (error) {
       [r, g, b] = [255, 255, 255];
     }

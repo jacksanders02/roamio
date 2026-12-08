@@ -10,7 +10,7 @@
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
-ARG RUBY_VERSION=3.3.4
+ARG RUBY_VERSION=3.4.12
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 # Rails app lives here
@@ -48,7 +48,7 @@ ENV RAILS_ENV="production" \
     PUPPETEER_EXECUTABLE_PATH="/usr/bin/chromium"
 
 # Install node in base as it's needed at runtime for puppeteer
-ARG NODE_VERSION=20.17.0
+ARG NODE_VERSION=24.21.0
 ARG YARN_VERSION=1.22.22
 ENV PATH=/usr/local/node/bin:$PATH
 RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ && \

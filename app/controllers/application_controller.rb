@@ -2,7 +2,7 @@
 
 # Contains global controller actions - all other controllers inherit from here
 class ApplicationController < ActionController::Base
-  include Pagy::Backend
+  include Pagy::Method
 
   # Prevent CSRF attacks by raising an exception.
   # For APIs, you may want to use :null_session instead.
@@ -43,6 +43,13 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # Serves the last page when the requested page is out of range (replaces pagy's removed overflow extra)
+  def pagy(collection, **options)
+    super(:offset, collection, **options)
+  rescue Pagy::RangeError => e
+    super(:offset, collection, **options, page: e.pagy.last)
+  end
 
   rescue_from CanCan::AccessDenied do
     @status_code = 401

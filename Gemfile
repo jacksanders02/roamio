@@ -4,16 +4,16 @@ source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "7.1.5.2"
+gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 
 # Required to fix Logger bug in Ruby
-gem "concurrent-ruby", "1.3.4"
+gem "concurrent-ruby", ">= 1.3.7"
 
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", "~> 6.5.0"
+gem "puma", "~> 7.2", ">= 7.2.2"
 
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
@@ -68,7 +68,7 @@ gem "sentry-ruby"
 gem "sentry-rails"
 
 gem "database_cleaner"
-gem "annotate"
+gem "annotaterb"
 
 gem "unsplash"
 
@@ -99,7 +99,6 @@ group :development do
   gem "capistrano-passenger", require: false
   gem "capistrano-yarn", require: false
 
-  gem "epi_deploy", git: "https://github.com/epigenesys/epi_deploy.git"
   gem "bcrypt_pbkdf", ">= 1.0", "< 2.0"
   gem "ed25519", ">= 1.2", "< 2.0"
 end
@@ -148,6 +147,6 @@ gem "pagy"
 gem "blurhash"
 
 # Upgrades for security
-gem "nokogiri", "1.18.9"
+gem "nokogiri", ">= 1.19.5"
 gem "rexml", "3.4.2"
 gem "thor", "1.4.0"

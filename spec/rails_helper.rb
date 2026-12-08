@@ -27,6 +27,7 @@ require "rspec/rails"
 #
 
 require_relative "support/headless_chrome_config"
+require_relative "support/chrome_storage_reset_fix"
 require_relative "support/vcr_and_webmock_config"
 require_relative "support/helpers/global_helper"
 

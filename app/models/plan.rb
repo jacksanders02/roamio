@@ -81,7 +81,7 @@ class Plan < ApplicationRecord
   after_update :update_counter_cache
   after_destroy :remove_counter_cache
 
-  enum plan_type: {
+  enum :plan_type, {
     accommodation: 0,
     clubbing: 1,
     live_music: 2,

@@ -1,4 +1,4 @@
-import 'bootstrap-icons/font/bootstrap-icons';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 import 'swiper/swiper-bundle.css';
 import 'leaflet/dist/leaflet.css';
 import '@algolia/autocomplete-theme-classic';

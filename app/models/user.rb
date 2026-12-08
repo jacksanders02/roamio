@@ -59,10 +59,11 @@ class User < ApplicationRecord
     :lockable,
     :trackable,
     :timeoutable,
-    :pwned_password
+    :pwned_password,
+    create_resource_on_invitation: true # staff invites carry user_role and must appear in the staff list before acceptance
 
   # User roles for RBAC
-  enum user_role: { reporter: "Reporter", admin: "Admin", member: "Member" }
+  enum :user_role, { reporter: "Reporter", admin: "Admin", member: "Member" }
   scope :members, -> { where(user_role: :member) }
   scope :staff, -> { where.not(user_role: :member) }
 
